@@ -4,6 +4,7 @@ import os
 from src.extractor import extract_from_pptx, write_excel
 from src.refiller import rellenar_pptx
 from src.gui_handler import start_gui
+from src.utils import generate_output_path
 
 def get_input(prompt, default=None):
     """Auxiliar para pedir input con valor por defecto."""
@@ -27,8 +28,7 @@ def run_interactive():
             print(f"❌ Error: No se encuentra '{pptx_in}'")
             return
         
-        default_out = os.path.splitext(pptx_in)[0] + ".xlsx"
-        xlsx_out = get_input("Ruta del Excel a generar", default_out)
+        xlsx_out = generate_output_path(pptx_in, ".xlsx")
         
         print(f"\n📂  Extrayendo de: {pptx_in}")
         data = extract_from_pptx(pptx_in)
@@ -46,8 +46,7 @@ def run_interactive():
             print(f"❌ Error: No se encuentra '{xlsx_data}'")
             return
             
-        default_out = os.path.splitext(pptx_tmpl)[0] + "_rellenado.pptx"
-        pptx_out = get_input("Ruta del nuevo PowerPoint de salida", default_out)
+        pptx_out = generate_output_path(pptx_tmpl, ".pptx")
         
         print("\n✏️  Iniciando volcado de datos...")
         rellenar_pptx(pptx_tmpl, xlsx_data, pptx_out)
@@ -91,7 +90,7 @@ def main():
             print(f"❌ Error: No se encuentra el archivo {args.pptx}")
             sys.exit(1)
         
-        output_path = args.output or os.path.splitext(args.pptx)[0] + ".xlsx"
+        output_path = args.output or generate_output_path(args.pptx, ".xlsx")
         
         print(f"📂  Leyendo: {args.pptx}")
         data = extract_from_pptx(args.pptx)

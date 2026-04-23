@@ -1,8 +1,10 @@
 import customtkinter as ctk
 from tkinter import filedialog, messagebox
 import os
+import ctypes
 from src.extractor import extract_from_pptx, write_excel
 from src.refiller import rellenar_pptx
+from src.utils import generate_output_path, get_resource_path
 
 # Configuración global del tema
 ctk.set_appearance_mode("System")  # "System" (default), "Dark", "Light"
@@ -14,6 +16,17 @@ class AppGUI(ctk.CTk):
 
         self.title("PPTX <-> XLSX Tool")
         self.geometry("900x600")
+
+        # Configurar icono
+        icon_path = get_resource_path(os.path.join("img", "app.ico"))
+        if os.path.exists(icon_path):
+            self.iconbitmap(icon_path)
+            # Para que aparezca en la barra de tareas de Windows correctamente
+            try:
+                myappid = 'mycompany.myproduct.subproduct.version' # cadena arbitraria
+                ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
+            except Exception:
+                pass
 
         # Configurar el layout del grid (1x2)
         self.grid_columnconfigure(1, weight=1)
@@ -132,15 +145,7 @@ class AppGUI(ctk.CTk):
             messagebox.showerror("Error", "Por favor, elige un archivo PPTX.")
             return
         
-        default_out = os.path.splitext(pptx_path)[0] + ".xlsx"
-        output_path = filedialog.asksaveasfilename(
-            defaultextension=".xlsx", 
-            initialfile=os.path.basename(default_out), 
-            filetypes=[("Excel files", "*.xlsx")]
-        )
-        
-        if not output_path:
-            return
+        output_path = generate_output_path(pptx_path, ".xlsx")
             
         try:
             self.set_status("Extrayendo...", "blue")
@@ -169,15 +174,7 @@ class AppGUI(ctk.CTk):
             messagebox.showerror("Error", "Por favor, elige ambos archivos (PPTX y XLSX).")
             return
             
-        default_out = os.path.splitext(pptx_tmpl)[0] + "_rellenado.pptx"
-        output_path = filedialog.asksaveasfilename(
-            defaultextension=".pptx", 
-            initialfile=os.path.basename(default_out), 
-            filetypes=[("PowerPoint files", "*.pptx")]
-        )
-        
-        if not output_path:
-            return
+        output_path = generate_output_path(pptx_tmpl, ".pptx")
             
         try:
             self.set_status("Rellenando...", "blue")

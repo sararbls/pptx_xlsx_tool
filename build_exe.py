@@ -42,6 +42,8 @@ def build(no_console=True):
         "--onefile",
         f"--name={app_name}",
         "--collect-submodules=src",
+        "--add-data=img;img",  # Añadir carpeta de imágenes
+        "--icon=img/app.ico",  # Añadir icono al .exe
     ]
     
     if no_console:

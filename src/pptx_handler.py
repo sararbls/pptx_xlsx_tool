@@ -109,10 +109,6 @@ def get_cell_current_text(table, fila, col):
 
 def replace_text_preserving_format(text_frame, nuevo_texto):
     """Reemplaza el texto de un text_frame preservando el formato lo mejor posible."""
-    # Si el texto es idéntico, no hacemos nada (seguridad extra)
-    if get_shape_text(text_frame.parent) == nuevo_texto:
-        return
-
     all_runs = []
     for para in text_frame.paragraphs:
         for run in para.runs:
