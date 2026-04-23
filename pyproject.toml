@@ -1,0 +1,16 @@
+[project]
+name = "pptx-to-xlsx"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "customtkinter>=5.2.2",
+    "openpyxl>=3.1.5",
+    "python-pptx>=1.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.20.0",
+]
