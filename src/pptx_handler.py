@@ -2,6 +2,8 @@
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
 from pptx.enum.chart import XL_CHART_TYPE
+from pptx.oxml.ns import qn
+from pptx.util import Pt
 
 # ─── Extraction PPTX ─────────────────────────────────────────────────────────
 
@@ -106,6 +108,36 @@ def get_cell_current_text(table, fila, col):
     """Obtiene el texto actual de una celda de tabla."""
     return str(table.cell(fila, col).text).strip()
 
+def _get_paragraph_font_size(paragraph):
+    """Intenta obtener el tamano de fuente base del parrafo, incluso desde XML."""
+    if paragraph.font.size is not None:
+        return paragraph.font.size
+
+    # Fallback a propiedades de parrafo serializadas en OOXML.
+    for tag in ("pPr", "endParaRPr"):
+        node = paragraph._p.find(qn(f"a:{tag}"))
+        if node is None:
+            continue
+        if tag == "pPr":
+            node = node.find(qn("a:defRPr"))
+            if node is None:
+                continue
+        sz = node.get("sz")
+        if sz:
+            try:
+                return Pt(int(sz) / 100.0)
+            except ValueError:
+                pass
+    return None
+
+def _apply_base_paragraph_style_to_new_run(paragraph, run):
+    """Asegura que un run nuevo herede el tamano/nombre base del parrafo."""
+    base_size = _get_paragraph_font_size(paragraph)
+    if base_size is not None:
+        run.font.size = base_size
+    if paragraph.font.name is not None:
+        run.font.name = paragraph.font.name
+
 
 def replace_text_preserving_format(text_frame, nuevo_texto):
     """Reemplaza el texto de un text_frame preservando el formato lo mejor posible."""
@@ -116,7 +148,12 @@ def replace_text_preserving_format(text_frame, nuevo_texto):
     
     if not all_runs:
         if text_frame.paragraphs:
-            text_frame.paragraphs[0].text = str(nuevo_texto)
+            target_paragraph = text_frame.paragraphs[0]
+        else:
+            target_paragraph = text_frame.add_paragraph()
+        new_run = target_paragraph.add_run()
+        _apply_base_paragraph_style_to_new_run(target_paragraph, new_run)
+        new_run.text = str(nuevo_texto)
         return
     
     # Colocamos todo el texto en el primer run del primer párrafo para mantener su estilo
@@ -147,7 +184,12 @@ def replace_table_cell_preserving_format(cell, nuevo_valor):
             run.text = ""
     else:
         if cell.text_frame.paragraphs:
-            cell.text_frame.paragraphs[0].text = str(nuevo_valor)
+            target_paragraph = cell.text_frame.paragraphs[0]
+        else:
+            target_paragraph = cell.text_frame.add_paragraph()
+        new_run = target_paragraph.add_run()
+        _apply_base_paragraph_style_to_new_run(target_paragraph, new_run)
+        new_run.text = str(nuevo_valor)
 
 
 # ─── Indexación ───────────────────────────────────────────────────────────────
@@ -174,11 +216,6 @@ def build_shape_index(prs):
             elif shape.has_text_frame:
                 if shape == slide_title_shape:
                     continue
-                
-                text = get_shape_text(shape)
-                if not text:
-                    continue
-                    
                 element_order += 1
                 index[(shape.name, slide_idx, element_order)] = shape
     return index

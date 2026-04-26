@@ -43,8 +43,6 @@ def extract_from_pptx(pptx_path):
                 if shape == slide.shapes.title:
                     continue
                 text = get_shape_text(shape)
-                if not text:
-                    continue
                 element_order += 1
                 results.append({
                     "slide_num": slide_idx,
