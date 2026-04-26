@@ -10,7 +10,7 @@ Una herramienta potente y modular para la extracción de contenido de presentaci
 
 - **Extracción Inteligente**: Obtiene cuadros de texto, tablas y datos de gráficos (categorías y valores) desde archivos `.pptx`.
 - **Rellenado con Preservación de Formato**: Actualiza presentaciones existentes desde un Excel modificado sin alterar fuentes, colores, tamaños o estilos de párrafo.
-- **Interfaz Gráfica Moderna**: Diseñada con `CustomTkinter` para una experiencia de usuario fluida y visualmente atractiva.
+- **Interfaz Gráfica Moderna**: Diseñada con `PyQt6` para una experiencia de usuario fluida y visualmente atractiva.
 - **CLI Versátil**: Soporte completo para línea de comandos, ideal para automatización.
 - **Gestión con UV**: Configurado para funcionar con el gestor de paquetes `uv`, garantizando un entorno reproducible y rápido.
 

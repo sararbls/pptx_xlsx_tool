@@ -36,25 +36,18 @@ def build(no_console=True):
             print("👉 Por favor, cierra cualquier instancia abierta del programa antes de compilar.")
             sys.exit(1)
     
-    # Comando de PyInstaller
+    # Comando de PyInstaller usando el archivo .spec
     cmd = [
         "pyinstaller",
-        "--onefile",
-        f"--name={app_name}",
-        "--collect-submodules=src",
-        "--add-data=img;img",  # Añadir carpeta de imágenes
-        "--icon=img/app.ico",  # Añadir icono al .exe
+        "--clean",
+        "pptx_xlsx_tool.spec",
     ]
     
     if no_console:
-        # --noconsole: No abre ventana de terminal al ejecutar
-        cmd.append("--noconsole")
-        print("🖥️  Modo: Solo GUI (sin terminal)")
+        print("🖥️  Modo: Solo GUI (configurado en .spec o mediante flags)")
     else:
         print("🖥️  Modo: Con terminal (consola)")
         
-    cmd.append("main.py")
-    
     print(f"📦 Ejecutando: {' '.join(cmd)}")
     
     try:

@@ -11,7 +11,7 @@ El proyecto está organizado en una estructura modular dentro de `src/`:
 - `src/xlsx_handler.py`: Lógica para dar formato a celdas de Excel y procesar la hoja "Detalle".
 - `src/extractor.py`: Flujo de alto nivel para la extracción de PPTX -> XLSX.
 - `src/refiller.py`: Flujo de alto nivel para el rellenado de XLSX -> PPTX.
-- `src/gui_handler.py`: Implementación de la interfaz gráfica moderna usando `customtkinter`.
+- `src/gui_handler.py`: Implementación de la interfaz gráfica moderna usando `PyQt6`.
 - `main.py`: Punto de entrada unificado para CLI y GUI.
 
 ## Flujos de Trabajo Principales
@@ -29,7 +29,7 @@ El proyecto está organizado en una estructura modular dentro de `src/`:
 ### 3. Interfaz Gráfica (GUI)
 - **Ejecución**: `uv run main.py` (sin argumentos adicionales).
 - **Características**:
-  - Diseño moderno basado en `customtkinter`.
+  - Diseño moderno basado en `PyQt6`.
   - Panel lateral con selección de tema (Claro/Oscuro/Sistema).
   - Indicadores de estado en tiempo real.
   - Selectores de archivos integrados para mayor facilidad de uso.
@@ -42,7 +42,7 @@ El proyecto está organizado en una estructura modular dentro de `src/`:
 ## Estándares Técnicos
 
 - **Versión de Python**: `>=3.14`.
-- **Dependencias**: `python-pptx`, `openpyxl`, `customtkinter`. Gestionado mediante `uv`.
+- **Dependencias**: `python-pptx`, `openpyxl`, `PyQt6`. Gestionado mediante `uv`.
 - **Emparejamiento de Elementos**: Utiliza la tupla `(nombre_de_forma, numero_de_diapositiva, orden)` para asegurar actualizaciones precisas.
 
 ## Desarrollo y Utilidades

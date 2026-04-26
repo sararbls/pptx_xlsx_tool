@@ -13,7 +13,7 @@ C:\Users\Sara\Desktop\proyectos\pptx_to_xlsx_and_viceversa\
 │   ├── xlsx_handler.py    # Formateo de celdas, escritura y procesamiento de hojas Excel.
 │   ├── extractor.py       # Lógica del flujo de extracción PPTX -> XLSX.
 │   ├── refiller.py        # Lógica del flujo de rellenado XLSX -> PPTX.
-│   └── gui_handler.py     # Interfaz gráfica moderna con CustomTkinter.
+│   └── gui_handler.py     # Interfaz gráfica moderna con PyQt6.
 ├── main.py                # Punto de entrada unificado (CLI / GUI).
 ├── build_exe.py           # Script para generar el ejecutable (.exe).
 ├── diagnostico.py         # Herramienta de utilidad para inspeccionar mapeos.
@@ -39,7 +39,7 @@ C:\Users\Sara\Desktop\proyectos\pptx_to_xlsx_and_viceversa\
 - [x] Creación de `build_exe.py` para automatizar la compilación del `.exe`.
 
 ### ✅ Fase 8 y 9: Interfaz Gráfica (GUI) Moderna
-- [x] Creación de `src/gui_handler.py` con `customtkinter`.
+- [x] Creación de `src/gui_handler.py` con `PyQt6`.
 - [x] Diseño de una interfaz limpia con barra lateral, selección de temas y feedback en tiempo real.
 - [x] Integración de selectores de archivos nativos.
 - [x] Soporte para generación de ejecutables con o sin consola (`--console`).
